@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Construction management lecture notes</title>
+<meta name="claude:search" content="Interactive civil engineering construction management notes by Er. Bhola Sankar Soren. Readers edit activities to see CPM networks and bar charts, try PERT, crashing, resource levelling, earned value, inventory, depreciation, quality and safety calculators, then take a quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: field-book header, chapter strip, one lecture per view: notes then instrument panel */
+:root{--bg:#eef1f6;--panel:#fff;--ink:#131e33;--mute:#556179;--line:#ccd4e3;--green:#1d4690;--red:#b8440a;--blue:#0f766e;--soft:#e3e9f5;--on:#fff;
+--head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Source Sans 3',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1524;--panel:#162036;--ink:#e5ebf7;--mute:#9ba8c4;--line:#2c3a5a;--green:#86a9f5;--red:#ffaa3b;--blue:#4fd1c1;--soft:#1f2c49;--on:#0a1020;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1524;--panel:#162036;--ink:#e5ebf7;--mute:#9ba8c4;--line:#2c3a5a;--green:#86a9f5;--red:#ffaa3b;--blue:#4fd1c1;--soft:#1f2c49;--on:#0a1020;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+h1{font:700 clamp(36px,7vw,62px)/1 var(--head);margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.by{font-weight:700;color:var(--ink)}
+.rod{height:10px;background:repeating-linear-gradient(135deg,#f5a800 0 16px,#1a1a1a 16px 32px);border:1px solid var(--line);margin-top:16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 12px;border:1px solid var(--line);background:var(--panel);font:600 17px var(--head);border-radius:3px}
+nav a[aria-current]{background:var(--green);border-color:var(--green);color:var(--on)}
+main{padding-block:22px}
+section{display:none}section.on{display:block}
+h2{font:700 36px/1.1 var(--head);margin:0 0 6px}
+h3{font:700 23px var(--head);margin:22px 0 6px;color:var(--green)}
+p,ul,ol{max-width:70ch;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:16px;align-items:start}
+.two>*{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h3{margin-top:0}
+.f{font:600 14.5px/1.9 var(--mono);background:var(--soft);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:10px 0}
+.tip{border:1px dashed var(--red);border-radius:4px;padding:10px 12px;margin-top:14px}
+.tip b{color:var(--red)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:14px;color:var(--mute);display:block}
+label output{font:600 14px var(--mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number],input[type=text],select{width:100%;font:15px var(--mono);padding:5px 6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--soft);border-radius:4px;padding:6px 10px;font-size:13px;color:var(--mute)}
+.out b{display:block;font:600 17px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px var(--mono);font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+th{font:700 15px var(--head);background:var(--soft)}
+td input[type=number]{width:74px;border:0;padding:2px}
+svg{width:100%;height:auto;display:block;background:var(--panel)}
+svg text{font:12px var(--mono);fill:var(--ink)}
+button{font:600 16px var(--head);padding:6px 14px;border:1px solid var(--green);background:var(--panel);color:var(--green);border-radius:3px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{margin-bottom:16px}.q button{display:block;width:100%;text-align:left;margin-top:6px;font:400 16px var(--body);color:var(--ink);border-color:var(--line)}
+.q button.ok{border:2px solid var(--green);background:var(--soft)}.q button.no{border:2px solid var(--red)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:15px}
+</style><header class="wrap">
+<h1>Construction Management</h1>
+<p>Interactive lecture notes for civil engineering students. Change the numbers and watch the schedule, costs and charts respond.</p>
+<p class="by">© 2026 Er. Bhola Sankar Soren. All rights reserved.</p>
+<div class="rod" aria-hidden="true"></div>
+</header>
+<nav aria-label="Chapters"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+
+<section id="intro" data-t="1 Basics">
+<h2>What construction management is</h2>
+<p>Good morning, class. Construction management is the planning, scheduling and control of a project so that it finishes <b>on time, within cost, to the specified quality and safely</b>. The resources you manage are often called the 5 Ms: men, materials, machines, money and methods.</p>
+<h3>Functions of management</h3>
+<p>Planning, organising, staffing, directing, coordinating, controlling and reporting.</p>
+<div class="panel"><h3>Project life cycle (tap a stage)</h3><p id="stages"></p><p id="stagetext"></p><svg id="s_life" viewBox="0 0 480 170" role="img" aria-label="Effort across the project life cycle"></svg></div>
+<div class="tip"><b>Exam tip.</b> The ability to influence cost is highest at the start of a project and falls as work proceeds. Changes during execution are the expensive ones.</div>
+</section>
+
+<section id="org" data-t="2 Organisation and contracts">
+<h2>Organisation, tenders and contracts</h2>
+<div class="two"><div class="panel"><h3>Organisation structures</h3>
+<ul><li><b>Line:</b> authority flows straight down. Simple and quick, but overloads the top.</li><li><b>Functional:</b> specialists direct their own field. Expert, but a worker may get several bosses.</li><li><b>Line and staff:</b> line officers decide, staff specialists advise.</li><li><b>Matrix:</b> staff report to both a project manager and a department head.</li></ul></div>
+<div class="panel"><h3>Types of contract</h3>
+<ul><li><b>Item rate:</b> paid per measured quantity at quoted rates.</li><li><b>Percentage rate:</b> one percentage above or below the schedule of rates.</li><li><b>Lump sum:</b> one price for a fully defined scope.</li><li><b>Cost plus:</b> actual cost plus a fee, for urgent or uncertain work.</li><li><b>EPC and BOT:</b> design and build, or build, operate and transfer.</li></ul></div></div>
+<h3>Tendering sequence</h3>
+<ol><li>Estimate and technical sanction</li><li>Notice inviting tender (NIT)</li><li>Bids with earnest money deposit (EMD)</li><li>Technical then financial bid opening</li><li>Comparative statement and award</li><li>Agreement and performance security</li><li>Work order</li></ol>
+<div class="tip"><b>Exam tip.</b> EMD shows the bidder is serious. Security deposit and performance guarantee protect the owner after award. Disputes commonly go to arbitration under the Arbitration and Conciliation Act, 1996.</div>
+</section>
+
+<section id="cpm" data-t="3 Bar chart and CPM">
+<h2>Bar chart and Critical Path Method</h2>
+<p>A <b>bar (Gantt) chart</b> shows each activity against time. It is easy to read but hides dependencies. <b>CPM</b> links activities and finds the longest path, which fixes the project duration.</p>
+<div class="f">Forward pass   ES = max EF of predecessors,  EF = ES + d
+Backward pass  LF = min LS of successors,    LS = LF − d
+Total float    TF = LS − ES
+Free float     FF = min ES of successors − EF</div>
+<div class="panel"><h3>Activity table (edit days, predecessors, workers)</h3><p>Predecessors are activity letters separated by commas.</p><div class="scroll"><table id="acts"></table></div><p><button id="addact">Add activity</button> <button id="delact">Remove last</button></p><p id="cpmmsg"></p>
+<h3>Network diagram</h3><div class="scroll"><svg id="s_net" role="img" aria-label="CPM network"></svg></div><p>Each box shows ES and EF on top, LS and LF below. Orange marks the critical path.</p>
+<h3>Bar chart</h3><svg id="s_gantt" role="img" aria-label="Gantt chart"></svg><p>Dashed tails show total float.</p></div>
+<div class="tip"><b>Exam tip.</b> Critical activities have zero total float (when the target date equals the earliest finish). A network can have more than one critical path.</div>
+</section>
+
+<section id="resource" data-t="4 Resources">
+<h2>Resource levelling</h2>
+<p>If everything starts as early as possible, the labour demand often jumps up and down. <b>Levelling</b> (here, smoothing within float) shifts non-critical activities so the daily demand is steadier, without delaying the project. It uses the activity table in chapter 3.</p>
+<div class="panel"><p><button id="lvl" aria-pressed="false">Level the resources</button></p><svg id="s_res" viewBox="0 0 520 240" role="img" aria-label="Daily workers"></svg><div class="out" id="r_res"></div></div>
+<div class="tip"><b>Know the difference.</b> Smoothing keeps the project duration fixed. Levelling under a resource limit may extend it.</div>
+</section>
+
+<section id="pert" data-t="5 PERT">
+<h2>Programme Evaluation and Review Technique</h2>
+<p>PERT is used when durations are uncertain, such as research or new methods. Each activity gets an optimistic (a), most likely (m) and pessimistic (b) time. The activity times follow a beta distribution; the project total is treated as normal.</p>
+<div class="f">te = (a + 4m + b) / 6      variance σ² = ((b − a) / 6)²
+Z  = (Ts − Te) / √(Σσ² along the critical path)</div>
+<div class="panel"><h3>Critical path estimates (days)</h3><div class="scroll"><table id="pt"></table></div>
+<label>Scheduled time Ts = <output id="o_ts"></output><input type="range" id="ts" min="0" max="100" value="60"></label>
+<svg id="s_pert" viewBox="0 0 480 200" role="img" aria-label="Probability curve"></svg><div class="out" id="r_pert"></div></div>
+<div class="tip"><b>Exam tip.</b> When Ts equals Te, Z is 0 and the probability is 50%.</div>
+</section>
+
+<section id="crash" data-t="6 Crashing">
+<h2>Time and cost trade-off</h2>
+<p>Crashing means shortening activities by spending more. Crash the critical activity with the lowest cost slope first, and watch for new critical paths. Direct cost rises as duration falls, while indirect cost (site overheads) falls.</p>
+<div class="f">Cost slope = (crash cost − normal cost) / (normal time − crash time)</div>
+<div class="panel"><div class="scroll"><table id="ct"></table></div><p>Network: A → B → D → F and A → C → E → F.</p>
+<div class="ctl"><label>Indirect cost per day = <output id="o_ic"></output><input type="range" id="ic" min="0" max="3000" step="100" value="1200"></label><label>Project duration = <output id="o_pd"></output><input type="range" id="pd"></label></div>
+<div class="out" id="r_crash"></div><svg id="s_crash" viewBox="0 0 520 260" role="img" aria-label="Time cost curves"></svg><p>Teal: direct cost. Orange: indirect cost. Blue: total cost.</p></div>
+</section>
+
+<section id="evm" data-t="7 Cost control">
+<h2>Earned value analysis</h2>
+<p>Comparing money spent with money planned is not enough. Earned value also asks how much work was actually done.</p>
+<div class="f">PV = planned % × BAC     EV = actual % × BAC
+CV = EV − AC             SV = EV − PV
+CPI = EV / AC            SPI = EV / PV
+EAC = BAC / CPI</div>
+<div class="panel"><div class="ctl"><label>Budget BAC = <output id="o_bac"></output><input type="range" id="bac" min="10" max="500" value="100"></label><label>Time elapsed = <output id="o_tm"></output><input type="range" id="tm" min="5" max="100" value="50"></label><label>Work done = <output id="o_wd"></output><input type="range" id="wd" min="1" max="100" value="40"></label><label>Actual cost AC = <output id="o_ac"></output><input type="range" id="ac" min="1" max="600" value="48"></label></div>
+<svg id="s_evm" viewBox="0 0 520 240" role="img" aria-label="S curve"></svg><div class="out" id="r_evm"></div><p id="evmmsg"></p><p>The planned value follows an assumed S-curve.</p></div>
+</section>
+
+<section id="material" data-t="8 Materials">
+<h2>Materials management</h2>
+<div class="two"><div class="panel"><h3>Economic order quantity</h3><div class="f">EOQ = √(2 D S / H)</div>
+<div class="ctl"><label>Demand D (bags/yr)<input type="number" id="ed" value="12000" min="1"></label><label>Ordering cost S (₹)<input type="number" id="es" value="500" min="1"></label><label>Holding cost H (₹/bag/yr)<input type="number" id="eh" value="30" min="1"></label></div>
+<svg id="s_eoq" viewBox="0 0 400 220" role="img" aria-label="Inventory cost curves"></svg><div class="out" id="r_eoq"></div><p>Teal: ordering. Orange: holding. Blue: total.</p></div>
+<div class="panel"><h3>ABC analysis (annual value, ₹ lakh)</h3><div class="scroll"><table id="abc"></table></div><p>A items make up about the first 70% of value, B the next 20% and C the last 10%. Control A items tightly.</p></div></div>
+</section>
+
+<section id="equip" data-t="9 Equipment">
+<h2>Construction equipment</h2>
+<div class="two"><div class="panel"><h3>Excavator output</h3><div class="f">Q = 3600 × q × k × E / t   (m³/h)</div>
+<div class="ctl"><label>Bucket q = <output id="o_bq"></output><input type="range" id="bq" min="0.3" max="3" step="0.1" value="1"></label><label>Fill factor k = <output id="o_bk"></output><input type="range" id="bk" min="0.6" max="1.2" step="0.05" value="0.9"></label><label>Efficiency E = <output id="o_be"></output><input type="range" id="be" min="0.5" max="0.95" step="0.05" value="0.75"></label><label>Cycle t = <output id="o_bt"></output><input type="range" id="bt" min="10" max="60" value="25"></label></div><div class="out" id="r_exc"></div></div>
+<div class="panel"><h3>Depreciation</h3><div class="ctl"><label>Cost (₹ lakh)<input type="number" id="dc" value="50" min="1"></label><label>Salvage (₹ lakh)<input type="number" id="ds" value="5" min="0.1"></label><label>Life (years)<input type="number" id="dn" value="8" min="2" max="30"></label></div>
+<svg id="s_dep" viewBox="0 0 400 220" role="img" aria-label="Book value over life"></svg><p>Blue: straight line. Orange: declining balance. Teal: sum of years' digits.</p></div></div>
+</section>
+
+<section id="quality" data-t="10 Quality and safety">
+<h2>Quality and safety</h2>
+<p><b>Quality assurance</b> builds confidence through the process. <b>Quality control</b> checks the product, for example concrete cubes tested at 7 and 28 days.</p>
+<div class="panel"><h3>Control chart for 28-day cube strength (MPa)</h3><div class="ctl"><label>Results, separated by commas<input type="text" id="cube" value="31, 33, 29, 32, 30, 34, 28, 31, 33, 30"></label></div><svg id="s_qc" viewBox="0 0 520 220" role="img" aria-label="Control chart"></svg><div class="out" id="r_qc"></div><p>Limits are mean ± 3 standard deviations, a teaching simplification. For acceptance of concrete use the criteria of IS 456.</p></div>
+<div class="two"><div class="panel"><h3>Accident rates</h3><div class="f">Frequency = injuries × 10⁶ / man-hours
+Severity  = days lost × 10⁶ / man-hours</div>
+<div class="ctl"><label>Lost time injuries<input type="number" id="inj" value="3" min="0"></label><label>Days lost<input type="number" id="dl" value="45" min="0"></label><label>Man-hours worked<input type="number" id="mh" value="500000" min="1"></label></div><div class="out" id="r_saf"></div></div>
+<div class="panel"><h3>Hierarchy of hazard control</h3><ol><li>Eliminate the hazard</li><li>Substitute it</li><li>Engineering controls such as guardrails</li><li>Administrative controls such as permits and training</li><li>Personal protective equipment</li></ol><p>Site safety and welfare now fall under the Occupational Safety, Health and Working Conditions Code, 2020, which replaced the BOCW Act, 1996.</p></div></div>
+</section>
+
+<section id="quiz" data-t="Quiz"><h2>Check yourself</h2><p id="score"></p><div id="qs"></div></section>
+</main>
+<footer><div class="wrap">© 2026 Er. Bhola Sankar Soren. All rights reserved.<br>Soren Construction World Pvt. Ltd. No part of these notes may be reproduced or redistributed without the author's permission.</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),f=(x,n=2)=>x.toFixed(n),inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const ln=(a,b,c,d,col='var(--ink)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const tx=(x,y,s,a='middle',col='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${col?` style="fill:${col}"`:''}>${s}</text>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" ${ex}/>`;
+const path=(p,col,w=2.5,ex='')=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const out=(id,a)=>$(id).innerHTML=a.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+const bind=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn()};
+const B='var(--green)',O='var(--red)',T='var(--blue)';
+const grid=(x0,x1,Y,lo,hi,d=0)=>{let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=ln(x0,Y(v),x1,Y(v),'var(--line)',.7)+tx(x0-5,Y(v)+4,f(v,d),'end')}return s};
+
+const ST=[['Initiation','Need, feasibility study and go or no-go decision.',25],['Planning and design','Drawings, estimate, schedule, sanctions and tender documents.',55],['Procurement','Tendering, award, and ordering of materials and plant.',70],['Execution','Construction on site with monitoring of time, cost, quality and safety. Most money is spent here.',140],['Closure','Testing, handover, final bill, as-built drawings and defect liability.',30]];
+function life(n){$('stages').innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===n}">${s[0]}</button>`).join(' ');$('stagetext').innerHTML=`<b>${ST[n][0]}.</b> ${ST[n][1]}`;
+$('s_life').innerHTML=ST.map((s,i)=>rect(20+i*90,140-s[2]*.9,82,s[2]*.9,i===n?O:'var(--soft)')+tx(61+i*90,158,s[0].split(' ')[0])).join('')+tx(20,12,'Relative site effort (illustrative)','start')}
+$('stages').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)life(+i)};life(3);
+
+let A=[['Site clearing',3,'',6],['Excavation',5,'A',10],['Steel procurement',8,'A',2],['Footing concrete',6,'B,C',12],['Plinth masonry',5,'D',4],['Drainage lines',4,'B',8],['Backfilling',3,'E,F',7]];
+const L=i=>String.fromCharCode(65+i);let M=null,levelled=false;
+function solve(){const n=A.length,pre=A.map(a=>a[2].toUpperCase().split(/[,\s]+/).filter(Boolean).map(c=>c.charCodeAt(0)-65));
+for(let i=0;i<n;i++){if(A[i][2].toUpperCase().split(/[,\s]+/).filter(Boolean).some(c=>c.length!==1)||pre[i].some(p=>p<0||p>=n||p===i))return{err:`Activity ${L(i)} has a predecessor that does not exist.`};if(!(+A[i][1]>0&&Number.isInteger(+A[i][1])&&+A[i][1]<=200))return{err:`Activity ${L(i)} needs a whole number of days from 1 to 200.`}}
+const order=[],done=new Set();while(order.length<n){const i=A.findIndex((_,i)=>!done.has(i)&&pre[i].every(p=>done.has(p)));if(i<0)return{err:'The predecessors form a loop. Remove the circular link.'};done.add(i);order.push(i)}
+const d=A.map(a=>+a[1]),succ=A.map((_,i)=>pre.map((p,j)=>p.includes(i)?j:-1).filter(j=>j>=0)),ES=[],EF=[],LS=[],LF=[],lev=[];
+order.forEach(i=>{ES[i]=Math.max(0,...pre[i].map(p=>EF[p]));EF[i]=ES[i]+d[i];lev[i]=Math.max(-1,...pre[i].map(p=>lev[p]))+1});
+const end=Math.max(...EF);[...order].reverse().forEach(i=>{LF[i]=Math.min(end,...succ[i].map(s=>LS[s]));LS[i]=LF[i]-d[i]});
+return{n,d,pre,succ,order,ES,EF,LS,LF,lev,end,TF:ES.map((e,i)=>LS[i]-e),FF:EF.map((e,i)=>Math.min(end,...succ[i].map(s=>ES[s]))-e)}}
+function drawActs(){$('acts').innerHTML='<thead><tr><th>Id</th><th>Activity</th><th>Days</th><th>Preds</th><th>Workers</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>TF</th><th>FF</th></tr></thead><tbody>'+A.map((a,i)=>`<tr><td>${L(i)}</td><td style="text-align:left">${a[0]}</td>${[1,2,3].map(j=>`<td><input ${j===2?'type="text" style="width:74px;border:0;padding:2px"':'type="number" min="0"'} id="a${i}_${j}" data-i="${i}" data-j="${j}" value="${a[j]}" aria-label="${L(i)} ${['days','predecessors','workers'][j-1]}"></td>`).join('')}${'<td></td>'.repeat(6)}</tr>`).join('')+'</tbody>';cpm()}
+function cpm(){const m=solve(),rows=$('acts').tBodies[0].rows;
+if(m.err){$('cpmmsg').innerHTML=`<b style="color:${O}">${m.err}</b> The diagrams show the last valid schedule.`;return}
+M=m;[...rows].forEach((r,i)=>[m.ES,m.EF,m.LS,m.LF,m.TF,m.FF].forEach((v,k)=>r.cells[5+k].textContent=v[i]));
+const crit=i=>m.TF[i]===0;
+$('cpmmsg').innerHTML=`Project duration: <b>${m.end} days</b>. Critical activities: <b style="color:${O}">${m.order.filter(crit).map(L).join(', ')}</b>.`;
+const count=[],pos=m.lev.map(l=>{count[l]=(count[l]||0)+1;return[l,count[l]-1]}),W=Math.max(...m.lev)*130+120,H=Math.max(...count.filter(Boolean))*90+10,xy=i=>[10+pos[i][0]*130,10+pos[i][1]*90];
+let s='';m.pre.forEach((ps,i)=>ps.forEach(p=>{const a=xy(p),b=xy(i),c=crit(p)&&crit(i)&&m.EF[p]===m.ES[i],x1=a[0]+96,y1=a[1]+32,x2=b[0],y2=b[1]+32;s+=`<path d="M${x1} ${y1}C${x1+30} ${y1} ${x2-30} ${y2} ${x2} ${y2}" fill="none" stroke="${c?O:'var(--mute)'}" stroke-width="${c?3:1.3}"/><path d="M${x2} ${y2}l-9 -5v10z" fill="${c?O:'var(--mute)'}"/>`}));
+for(let i=0;i<m.n;i++){const[x,y]=xy(i);s+=rect(x,y,96,64,'var(--panel)',`stroke="${crit(i)?O:'var(--ink)'}" stroke-width="${crit(i)?3:1}"`)+ln(x,y+20,x+96,y+20,'var(--line)')+ln(x,y+44,x+96,y+44,'var(--line)')+tx(x+6,y+14,m.ES[i],'start')+tx(x+90,y+14,m.EF[i],'end')+tx(x+48,y+37,L(i)+' · '+m.d[i]+' d')+tx(x+6,y+58,m.LS[i],'start')+tx(x+90,y+58,m.LF[i],'end')}
+const net=$('s_net');net.setAttribute('viewBox',`0 0 ${W} ${H}`);net.style.minWidth=Math.min(W,900)*.85+'px';net.style.maxWidth=W*1.3+'px';net.innerHTML=s;
+const gx=v=>150+v*360/m.end;let g='';const step=Math.max(1,Math.ceil(m.end/10));
+for(let t=0;t<=m.end;t+=step)g+=ln(gx(t),18,gx(t),24+m.n*26,'var(--line)',.7)+tx(gx(t),13,t);
+A.forEach((a,i)=>{const y=24+i*26;g+=tx(4,y+14,L(i)+' '+a[0].slice(0,17),'start')+rect(gx(m.ES[i]),y+2,gx(m.EF[i])-gx(m.ES[i]),17,crit(i)?O:B);if(m.TF[i])g+=ln(gx(m.EF[i]),y+11,gx(m.LF[i]),y+11,B,2,'stroke-dasharray="4 3"')+ln(gx(m.LF[i]),y+4,gx(m.LF[i]),y+18,B,2)});
+$('s_gantt').setAttribute('viewBox',`0 0 520 ${30+m.n*26}`);$('s_gantt').innerHTML=g;res()}
+function load(st){const h=Array(M.end).fill(0);st.forEach((s,i)=>{for(let t=s;t<s+M.d[i];t++)h[t]+=Math.max(0,+A[i][3]||0)});return h}
+function level(){const st=[...M.ES],sq=h=>h.reduce((a,b)=>a+b*b,0);let better=true,guard=0;
+while(better&&guard++<50){better=false;for(const i of M.order){const lo=Math.max(0,...M.pre[i].map(p=>st[p]+M.d[p])),hi=Math.min(M.end,...M.succ[i].map(s=>st[s]))-M.d[i];let best=st[i],bv=sq(load(st));
+for(let t=lo;t<=hi;t++){st[i]=t;const v=sq(load(st));if(v<bv){bv=v;best=t;better=true}}st[i]=best}}return st}
+function res(){const st=levelled?level():M.ES,h=load(st),e=load(M.ES),mx=4*Math.ceil(Math.max(1,...e,...h)/4),w=470/M.end,Y=v=>210-v/mx*185;
+let s=grid(40,510,Y,0,mx);h.forEach((v,t)=>s+=rect(40+t*w+1,Y(v),w-2,210-Y(v),levelled?B:O));const step=Math.max(1,Math.ceil(M.end/12));for(let t=0;t<M.end;t+=step)s+=tx(40+t*w+w/2,227,t+1);$('s_res').innerHTML=s+tx(20,227,'day');
+const sumsq=a=>a.reduce((s,v)=>s+v*v,0);
+out('r_res',[['Peak workers, early start',Math.max(...e)],['Peak workers shown',Math.max(...h)],['ΣR², early start',sumsq(e)],['ΣR² shown (lower is steadier)',sumsq(h)],['Duration',M.end+' days']]);
+$('lvl').textContent=levelled?'Show early start':'Level the resources';$('lvl').setAttribute('aria-pressed',levelled)}
+$('lvl').onclick=()=>{levelled=!levelled;res()};
+$('acts').addEventListener('input',e=>{const d=e.target.dataset;A[d.i][d.j]=e.target.value;cpm()});
+$('addact').onclick=()=>{if(A.length<14){A.push(['New activity',2,L(A.length-1),4]);drawActs()}};
+$('delact').onclick=()=>{if(A.length>2){A.pop();const n=A.length;A.forEach(a=>a[2]=a[2].split(/[,\s]+/).filter(c=>c&&c.toUpperCase().charCodeAt(0)-65<n).join(','));drawActs()}};
+drawActs();
+
+const P=[['Design',4,6,8],['Foundation',8,10,18],['Frame',15,20,25],['Finishing',10,12,20]];
+$('pt').innerHTML='<thead><tr><th>Activity</th><th>a</th><th>m</th><th>b</th><th>te</th><th>σ²</th></tr></thead><tbody>'+P.map((p,i)=>`<tr><td style="text-align:left">${p[0]}</td>${[1,2,3].map(j=>`<td><input type="number" min="0" id="p${i}_${j}" data-i="${i}" data-j="${j}" value="${p[j]}" aria-label="${p[0]} ${'amb'[j-1]}"></td>`).join('')}<td></td><td></td></tr>`).join('')+'</tbody>';
+const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)/2.5066283*t*(.31938153+t*(-.35656378+t*(1.78147794+t*(-1.82125598+t*1.33027443))));return z>0?1-q:q};
+function pert(){let Te=0,V=0,bad=false;[...$('pt').tBodies[0].rows].forEach((r,i)=>{const[,a,m,b]=P[i];if(!(a<=m&&m<=b))bad=true;const te=(a+4*m+b)/6,v=((b-a)/6)**2;Te+=te;V+=v;r.cells[4].textContent=f(te);r.cells[5].textContent=f(v)});
+const sd=Math.sqrt(V);if(bad||!(sd>0)){$('s_pert').innerHTML=tx(240,100,'Each activity needs a ≤ m ≤ b, with some spread');$('r_pert').innerHTML='';return}
+const lo=Te-4*sd,hi=Te+4*sd,Ts=lo+(hi-lo)*$('ts').value/100,Z=(Ts-Te)/sd,X=v=>20+(v-lo)/(hi-lo)*440,pts=[];for(let k=0;k<=100;k++){const v=lo+(hi-lo)*k/100;pts.push([X(v),170-150*Math.exp(-(((v-Te)/sd)**2)/2)])}
+const sh=pts.filter(p=>p[0]<=X(Ts));$('o_ts').textContent=f(Ts,1)+' days';
+$('s_pert').innerHTML=(sh.length>1?`<path d="M${sh.map(p=>p.join(' ')).join('L')}L${sh[sh.length-1][0]} 170L20 170Z" fill="var(--soft)"/>`:'')+path(pts,B)+ln(20,170,460,170)+ln(X(Ts),20,X(Ts),170,O,2)+tx(X(Te),188,'Te '+f(Te,1))+tx(X(Ts),14,'Ts','middle',O);
+out('r_pert',[['Expected time Te',f(Te)+' d'],['Std deviation',f(sd)+' d'],['Z',f(Z)],['Chance of finishing by Ts',f(Phi(Z)*100,1)+'%']])}
+$('pt').addEventListener('input',e=>{const d=e.target.dataset;P[d.i][d.j]=+e.target.value;pert()});bind(['ts'],pert);
+
+const C=[[6,4,6000,9000],[8,5,8000,11000],[5,3,4000,5000],[6,4,7000,8600],[7,5,5000,6200],[4,3,3000,5000]];
+$('ct').innerHTML='<thead><tr><th>Activity</th><th>Normal days</th><th>Crash days</th><th>Normal ₹</th><th>Crash ₹</th><th>Slope ₹/day</th><th>Days used</th></tr></thead><tbody>'+C.map((c,i)=>`<tr><td>${L(i)}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td>${(c[3]-c[2])/(c[0]-c[1])}</td><td></td></tr>`).join('')+'</tbody>';
+const best={};(function rec(i,d,cost){if(i===C.length){const T=d[0]+Math.max(d[1]+d[3],d[2]+d[4])+d[5];if(!best[T]||cost<best[T].cost)best[T]={cost,d:[...d]};return}const c=C[i];for(let x=c[1];x<=c[0];x++){d[i]=x;rec(i+1,d,cost+c[2]+(c[0]-x)*(c[3]-c[2])/(c[0]-c[1]))}})(0,[],0);
+const Ts=Object.keys(best).map(Number).sort((a,b)=>a-b);Object.assign($('pd'),{min:Ts[0],max:Ts[Ts.length-1],step:1});$('pd').value=Ts[Ts.length-1];
+bind(['ic','pd'],()=>{const ic=+$('ic').value,T=+$('pd').value,tot=t=>best[t].cost+ic*t,opt=Ts.reduce((a,b)=>tot(b)<tot(a)?b:a),mx=Math.max(...Ts.map(tot));
+$('o_ic').textContent=inr(ic);$('o_pd').textContent=T+' days';[...$('ct').tBodies[0].rows].forEach((r,i)=>r.cells[6].textContent=best[T].d[i]);
+const X=t=>60+(t-Ts[0])/(Ts[Ts.length-1]-Ts[0])*440,Y=v=>230-v/mx*210;
+$('s_crash').innerHTML=grid(60,500,Y,0,mx)+path(Ts.map(t=>[X(t),Y(best[t].cost)]),'var(--blue)')+path(Ts.map(t=>[X(t),Y(ic*t)]),O)+path(Ts.map(t=>[X(t),Y(tot(t))]),B,3.5)+ln(X(T),20,X(T),230,'var(--ink)',1,'stroke-dasharray="4"')+`<circle cx="${X(opt)}" cy="${Y(tot(opt))}" r="6" fill="${B}"/>`+Ts.map(t=>tx(X(t),248,t)).join('');
+out('r_crash',[['Direct cost',inr(best[T].cost)],['Indirect cost',inr(ic*T)],['Total cost',inr(tot(T))],['Optimum duration',opt+' days, '+inr(tot(opt))]])});
+
+const sc=p=>p*p*(3-2*p);
+bind(['bac','tm','wd','ac'],()=>{const bac=+$('bac').value,t=+$('tm').value/100,w=+$('wd').value/100,ac=+$('ac').value,pv=sc(t)*bac,ev=w*bac,m=v=>'₹'+f(v,1)+' L';
+$('o_bac').textContent=m(bac);$('o_tm').textContent=$('tm').value+'%';$('o_wd').textContent=$('wd').value+'%';$('o_ac').textContent=m(ac);
+const mx=Math.max(bac,ac,ev)*1.08,X=v=>50+v*450,Y=v=>215-v/mx*195,cur=[];for(let k=0;k<=50;k++)cur.push([X(k/50),Y(sc(k/50)*bac)]);
+$('s_evm').innerHTML=grid(50,500,Y,0,mx)+path(cur,B)+ln(X(t),15,X(t),215,'var(--mute)',1,'stroke-dasharray="4"')+[[pv,B,'PV'],[ev,T,'EV'],[ac,O,'AC']].map(([v,c,n],i)=>`<circle cx="${X(t)}" cy="${Y(v)}" r="6" fill="${c}"/>`+tx(X(t)+(t>.85?-12:12),15+i*15,n+' '+f(v,1),t>.85?'end':'start',c)).join('')+tx(275,234,'time →');
+const cpi=ev/ac,spi=ev/pv;out('r_evm',[['Cost variance',m(ev-ac)],['Schedule variance',m(ev-pv)],['CPI',f(cpi)],['SPI',f(spi)],['Estimate at completion',m(bac/cpi)]]);
+$('evmmsg').innerHTML=`<b>${cpi>=1?'Within budget for the work done':'Over budget'}</b> and <b>${spi>=1?'on or ahead of schedule':'behind schedule'}</b>.`});
+
+bind(['ed','es','eh'],()=>{const D=+$('ed').value,S=+$('es').value,H=+$('eh').value;if(!(D>0&&S>0&&H>0)){$('s_eoq').innerHTML=tx(200,110,'Enter values above zero');$('r_eoq').innerHTML='';return}
+const q=Math.sqrt(2*D*S/H),tc=Q=>D*S/Q+Q*H/2,mx=tc(q)*2.5,X=v=>60+v/(2.5*q)*325,Y=v=>190-v/mx*175,r=[];for(let k=0;k<=60;k++)r.push(q*.25+q*2.25*k/60);
+$('s_eoq').innerHTML=grid(60,385,Y,0,mx)+path(r.map(v=>[X(v),Y(D*S/v)]),T)+path(r.map(v=>[X(v),Y(v*H/2)]),O)+path(r.map(v=>[X(v),Y(tc(v))]),B,3.5)+ln(X(q),15,X(q),190,'var(--ink)',1,'stroke-dasharray="4"')+tx(X(q),208,'EOQ');
+out('r_eoq',[['EOQ',f(q,0)+' bags'],['Orders per year',f(D/q,1)],['Order + holding cost',inr(tc(q))]])});
+
+const I=[['Steel',120],['Cement',90],['Aggregate',35],['Bricks',25],['Sand',18],['Paint',7],['Fittings',5]];
+$('abc').innerHTML='<thead><tr><th>Item</th><th>Value</th><th>Cum. %</th><th>Class</th></tr></thead><tbody></tbody>';
+function abc(focus){const o=[...I].sort((a,b)=>b[1]-a[1]),tot=o.reduce((s,x)=>s+x[1],0)||1;let c=0;
+$('abc').tBodies[0].innerHTML=o.map(x=>{const before=c/tot;c+=x[1];const k=I.indexOf(x);return`<tr><td style="text-align:left">${x[0]}</td><td><input type="number" min="0" id="v${k}" data-k="${k}" value="${x[1]}" aria-label="${x[0]} value"></td><td>${f(c/tot*100,1)}</td><td>${before<.7?'A':before<.9?'B':'C'}</td></tr>`}).join('')}
+$('abc').addEventListener('change',e=>{I[e.target.dataset.k][1]=Math.max(0,+e.target.value||0);abc()});abc();
+
+bind(['bq','bk','be','bt'],()=>{const q=+$('bq').value,k=+$('bk').value,E=+$('be').value,t=+$('bt').value,Q=3600*q*k*E/t;$('o_bq').textContent=f(q,1)+' m³';$('o_bk').textContent=f(k);$('o_be').textContent=f(E);$('o_bt').textContent=t+' s';out('r_exc',[['Output per hour',f(Q,1)+' m³'],['Per 8 hour shift',f(Q*8,0)+' m³']])});
+
+bind(['dc','ds','dn'],()=>{const c=+$('dc').value,s=+$('ds').value,n=+$('dn').value;if(!(c>s&&s>0&&n>=2&&n<=30&&Number.isInteger(n))){$('s_dep').innerHTML=tx(200,110,'Need cost > salvage > 0, life 2 to 30 years');return}
+const X=t=>45+t/n*340,Y=v=>190-v/c*175,rate=1-(s/c)**(1/n),a=[],b=[],d=[];let used=0;for(let t=0;t<=n;t++){if(t)used+=(n-t+1)/(n*(n+1)/2);a.push([X(t),Y(c-(c-s)*t/n)]);b.push([X(t),Y(c*(1-rate)**t)]);d.push([X(t),Y(c-(c-s)*used)])}
+$('s_dep').innerHTML=grid(45,385,Y,0,c)+path(a,B)+path(b,O)+path(d,T)+tx(45,208,'0')+tx(385,208,n+' yr')});
+
+bind(['cube'],()=>{const v=$('cube').value.split(',').map(x=>x.trim()).filter(Boolean).map(Number);if(v.length<2||v.some(x=>!(x>0))){$('s_qc').innerHTML=tx(260,110,'Enter at least two positive results');$('r_qc').innerHTML='';return}
+const mean=v.reduce((a,b)=>a+b)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(v.length-1)),u=mean+3*sd,l=mean-3*sd,lo=Math.min(l,...v)-1,hi=Math.max(u,...v)+1,X=i=>45+i*420/(v.length-1),Y=x=>200-(x-lo)/(hi-lo)*185;
+$('s_qc').innerHTML=grid(45,465,Y,lo,hi)+[[u,O,'UCL'],[mean,B,'mean'],[l,O,'LCL']].map(([y,c,n])=>ln(45,Y(y),465,Y(y),c,1.5,'stroke-dasharray="6"')+tx(470,Y(y)+4,n,'start',c)).join('')+path(v.map((x,i)=>[X(i),Y(x)]),'var(--ink)',1.5)+v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="4" fill="${x>u||x<l?O:B}"/>`).join('');
+out('r_qc',[['Mean',f(mean)+' MPa'],['Std deviation',f(sd)+' MPa'],['Upper limit',f(u)],['Lower limit',f(l)]])});
+
+bind(['inj','dl','mh'],()=>{const h=+$('mh').value;h>0?out('r_saf',[['Frequency rate',f(+$('inj').value*1e6/h)],['Severity rate',f(+$('dl').value*1e6/h)]]):$('r_saf').innerHTML='<div>Enter man-hours above zero</div>'});
+
+const Q=[['The critical path is the',['Shortest path','Longest path','Cheapest path'],1,'It decides the project duration.'],
+['PERT expected time is',['(a + m + b) / 3','(a + 4m + b) / 6','(b − a) / 6'],1,'The most likely time gets four times the weight.'],
+['When crashing, first shorten the critical activity with the',['Lowest cost slope','Longest duration','Highest float'],0,'It buys each day at the least cost.'],
+['CPI below 1 means',['Under budget','Over budget','Ahead of schedule'],1,'Each rupee spent earned less than a rupee of work.'],
+['In EOQ, at the optimum point',['Ordering cost equals holding cost','Ordering cost is zero','Holding cost is zero'],0,'The two curves cross at the lowest total.'],
+['In ABC analysis, A items are',['Many and low value','Few and high value','All consumables'],1,'They need the tightest control.'],
+['The most effective hazard control is',['PPE','Training','Elimination'],2,'A removed hazard cannot hurt anyone.'],
+['Total float is',['LS − ES','EF − ES','LF − EF of successor'],0,'Equivalently LF − EF.']];
+let done=0,right=0;const score=()=>$('score').textContent=`Score: ${right} of ${done} answered (${Q.length} questions).`;score();
+Q.forEach(([q,o,a,why],n)=>{const d=document.createElement('div');d.className='panel q';d.innerHTML=`<b>Q${n+1}. ${q}</b>`+o.map(x=>`<button>${x}</button>`).join('')+'<p></p>';const bs=d.querySelectorAll('button');let used=false;
+bs.forEach((b,i)=>b.onclick=()=>{if(used)return;used=true;done++;if(i===a)right++;else b.classList.add('no');bs[a].classList.add('ok');d.querySelector('p').textContent=(i===a?'Correct. ':'Not quite. ')+why;score()});$('qs').appendChild(d)});
+
+const secs=[...document.querySelectorAll('section')];
+$('nav').innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
+function show(){const id=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'intro';secs.forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const n=$('nav');n.scrollLeft=a.offsetLeft-n.clientWidth/2}})}
+addEventListener('hashchange',()=>{show();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=1)window.scrollTo(0,n.offsetTop)});show();
+})();
+</script>
+</html>
